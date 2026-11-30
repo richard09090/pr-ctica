@@ -3,73 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arcana Duel - Batalla de Tarot</title>
+    <title>Zombie Squad 4P - Supervivencia Cooperativa</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="game-container">
-        <!-- ZONA DEL ENEMIGO -->
-        <header class="player-zone enemy-zone">
-            <div class="stats">
-                <h2>🔮 El Oráculo (IA)</h2>
-                <div class="bars">
-                    <div class="bar-container">
-                        <div id="enemy-hp-bar" class="bar hp-bar"></div>
-                        <span id="enemy-hp-text">Vida: 100/100</span>
-                    </div>
-                    <div class="bar-container">
-                        <div id="enemy-mana-bar" class="bar mana-bar"></div>
-                        <span id="enemy-mana-text">Éter: 3/10</span>
-                    </div>
-                    <div class="shield-badge" id="enemy-shield">🛡️ 0</div>
-                </div>
+    <div class="wrapper">
+        <!-- BARRA SUPERIOR DE ESTADO -->
+        <header class="top-bar">
+            <div class="wave-info">
+                <span id="wave-label">OLEADA 1</span>
+                <span id="zombies-left">Zombies: 0</span>
+                <span id="squad-cash">💰 $0</span>
             </div>
-            <div class="enemy-hand" id="enemy-hand">
-                <!-- Cartas ocultas de la IA -->
+            <div class="shop-bar">
+                <button id="btn-heal" onclick="buyTeamHeal()">❤️ Curar Equipo ($60) [C]</button>
+                <button id="btn-turret" onclick="buyTurret()">🔫 Torreta Auto ($100) [V]</button>
             </div>
         </header>
 
-        <!-- MESA CENTRAL / LOG DE COMBATE -->
-        <main class="battlefield">
-            <div class="played-card-area" id="played-card-display">
-                <p class="placeholder-text">El destino aguarda tu jugada...</p>
-            </div>
-            <div class="battle-log" id="battle-log">
-                <p>✨ ¡Comienza el duelo astral! Tu turno.</p>
-            </div>
-        </main>
+        <!-- PANELES DE JUGADORES ACTIVOS -->
+        <section class="players-hud" id="players-hud"></section>
 
-        <!-- ZONA DEL JUGADOR -->
-        <footer class="player-zone user-zone">
-            <div class="hand-container" id="player-hand">
-                <!-- Tus cartas se generan acá con JS -->
-            </div>
-            <div class="controls-and-stats">
-                <div class="stats">
-                    <h2>🃏 Tú (El Viajero)</h2>
-                    <div class="bars">
-                        <div class="bar-container">
-                            <div id="player-hp-bar" class="bar hp-bar"></div>
-                            <span id="player-hp-text">Vida: 100/100</span>
-                        </div>
-                        <div class="bar-container">
-                            <div id="player-mana-bar" class="bar mana-bar"></div>
-                            <span id="player-mana-text">Éter: 3/10</span>
-                        </div>
-                        <div class="shield-badge" id="player-shield">🛡️ 0</div>
+        <!-- ARENA DE COMBATE -->
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="960" height="500"></canvas>
+
+            <!-- MENÚ INICIAL DE SELECCIÓN DE JUGADORES -->
+            <div id="start-screen" class="overlay">
+                <h1>🧟 ZOMBIE SQUAD</h1>
+                <p>Supervivencia cooperativa local • Mejora tus armas • Aguantá las oleadas</p>
+                
+                <div class="player-select">
+                    <p>¿Cuántos juegan en esta PC?</p>
+                    <div class="count-buttons">
+                        <button onclick="startGame(1)">1 Jugador</button>
+                        <button onclick="startGame(2)" class="highlight">2 Jugadores</button>
+                        <button onclick="startGame(3)">3 Jugadores</button>
+                        <button onclick="startGame(4)">4 Jugadores</button>
                     </div>
                 </div>
-                <button id="end-turn-btn" class="btn-end-turn">Terminar Turno ⏳</button>
-            </div>
-        </footer>
-    </div>
 
-    <!-- MODAL DE FIN DE JUEGO -->
-    <div id="game-over-modal" class="modal hidden">
-        <div class="modal-content">
-            <h1 id="winner-title">¡Victoria!</h1>
-            <p id="winner-desc">Has dominado los arcanos.</p>
-            <button onclick="location.reload()" class="btn-restart">Jugar de Nuevo</button>
+                <div class="controls-grid">
+                    <div class="ctrl-card p1">
+                        <strong>J1 (Azul)</strong><br>
+                        Mover: <code>W A S D</code><br>
+                        Disparo: <code>ESPACIO</code> | Mejora: <code>1</code>
+                    </div>
+                    <div class="ctrl-card p2">
+                        <strong>J2 (Verde)</strong><br>
+                        Mover: <code>FLECHAS</code><br>
+                        Disparo: <code>ENTER</code> | Mejora: <code>2</code>
+                    </div>
+                    <div class="ctrl-card p3">
+                        <strong>J3 (Amarillo)</strong><br>
+                        Mover: <code>I J K L</code><br>
+                        Disparo: <code>U</code> | Mejora: <code>3</code>
+                    </div>
+                    <div class="ctrl-card p4">
+                        <strong>J4 (Violeta)</strong><br>
+                        Mover: <code>T F G H</code><br>
+                        Disparo: <code>R</code> | Mejora: <code>4</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANTALLA DE DERROTA -->
+            <div id="gameover-screen" class="overlay hidden">
+                <h1>💀 EL ESCUADRÓN CAYÓ</h1>
+                <p id="final-stats">Sobrevivieron hasta la oleada 1</p>
+                <button onclick="location.reload()" class="highlight">Volver al Menú</button>
+            </div>
         </div>
     </div>
 
