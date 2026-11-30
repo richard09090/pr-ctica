@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcana Duel - Batalla de Tarot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- ZONA DEL ENEMIGO -->
+        <header class="player-zone enemy-zone">
+            <div class="stats">
+                <h2>🔮 El Oráculo (IA)</h2>
+                <div class="bars">
+                    <div class="bar-container">
+                        <div id="enemy-hp-bar" class="bar hp-bar"></div>
+                        <span id="enemy-hp-text">Vida: 100/100</span>
+                    </div>
+                    <div class="bar-container">
+                        <div id="enemy-mana-bar" class="bar mana-bar"></div>
+                        <span id="enemy-mana-text">Éter: 3/10</span>
+                    </div>
+                    <div class="shield-badge" id="enemy-shield">🛡️ 0</div>
+                </div>
+            </div>
+            <div class="enemy-hand" id="enemy-hand">
+                <!-- Cartas ocultas de la IA -->
+            </div>
+        </header>
+
+        <!-- MESA CENTRAL / LOG DE COMBATE -->
+        <main class="battlefield">
+            <div class="played-card-area" id="played-card-display">
+                <p class="placeholder-text">El destino aguarda tu jugada...</p>
+            </div>
+            <div class="battle-log" id="battle-log">
+                <p>✨ ¡Comienza el duelo astral! Tu turno.</p>
+            </div>
+        </main>
+
+        <!-- ZONA DEL JUGADOR -->
+        <footer class="player-zone user-zone">
+            <div class="hand-container" id="player-hand">
+                <!-- Tus cartas se generan acá con JS -->
+            </div>
+            <div class="controls-and-stats">
+                <div class="stats">
+                    <h2>🃏 Tú (El Viajero)</h2>
+                    <div class="bars">
+                        <div class="bar-container">
+                            <div id="player-hp-bar" class="bar hp-bar"></div>
+                            <span id="player-hp-text">Vida: 100/100</span>
+                        </div>
+                        <div class="bar-container">
+                            <div id="player-mana-bar" class="bar mana-bar"></div>
+                            <span id="player-mana-text">Éter: 3/10</span>
+                        </div>
+                        <div class="shield-badge" id="player-shield">🛡️ 0</div>
+                    </div>
+                </div>
+                <button id="end-turn-btn" class="btn-end-turn">Terminar Turno ⏳</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL DE FIN DE JUEGO -->
+    <div id="game-over-modal" class="modal hidden">
+        <div class="modal-content">
+            <h1 id="winner-title">¡Victoria!</h1>
+            <p id="winner-desc">Has dominado los arcanos.</p>
+            <button onclick="location.reload()" class="btn-restart">Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
